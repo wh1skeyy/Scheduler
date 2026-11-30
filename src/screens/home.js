@@ -1,13 +1,44 @@
 import { API_MODE } from "../api.js";
-import { BRAND_NAME, CONTACT } from "../config.js";
+import { BRAND_NAME, CONTACT, SOCIAL } from "../config.js";
 import { durationLabel, formatLiveClock, formatLiveDate } from "../time.js";
 import {
+  brandIcon,
   escapeHTML,
   icon,
   statusPanelMarkup,
   trapFocus,
 } from "../ui.js";
 import { TYPE_META, TYPE_ORDER } from "./booking-shell.js";
+
+function socialLinkMarkup(name, label, href) {
+  return `<a class="social-link" href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">
+    ${brandIcon(name, "social-link__icon")}<span>${escapeHTML(label)}</span>
+  </a>`;
+}
+
+function socialsMarkup() {
+  const links = [];
+
+  if (SOCIAL.GITHUB) {
+    links.push(socialLinkMarkup("github", "Github", SOCIAL.GITHUB));
+  }
+
+  if (SOCIAL.INSTAGRAM) {
+    links.push(socialLinkMarkup("instagram", "Instagram", SOCIAL.INSTAGRAM));
+  }
+
+  if (SOCIAL.DISCORD) {
+    const discord = String(SOCIAL.DISCORD).trim();
+    const href = /^\d+$/.test(discord)
+      ? `https://discord.com/users/${discord}`
+      : discord;
+    links.push(socialLinkMarkup("discord", "Discord", href));
+  }
+
+  if (!links.length) return "";
+
+  return `<nav class="social-links" aria-label="Social links">${links.join("")}</nav>`;
+}
 
 function contactDetailsMarkup() {
   const field = (label, value, extra = "") =>
@@ -16,11 +47,12 @@ function contactDetailsMarkup() {
     ? `<a href="mailto:${escapeHTML(CONTACT.EMAIL)}">${escapeHTML(CONTACT.EMAIL)}</a>`
     : "";
   let github = "";
-  if (CONTACT.GITHUB) {
+  const githubValue = CONTACT.GITHUB || SOCIAL.GITHUB;
+  if (githubValue) {
     try {
-      const url = new URL(/^https?:\/\//i.test(CONTACT.GITHUB) ? CONTACT.GITHUB : `https://${CONTACT.GITHUB}`);
+      const url = new URL(/^https?:\/\//i.test(githubValue) ? githubValue : `https://${githubValue}`);
       if (url.protocol === "https:") {
-        github = `<a href="${escapeHTML(url.toString())}" target="_blank" rel="noopener noreferrer">${escapeHTML(CONTACT.GITHUB)}</a>`;
+        github = `<a href="${escapeHTML(url.toString())}" target="_blank" rel="noopener noreferrer">${escapeHTML(githubValue)}</a>`;
       }
     } catch {
       // Invalid URL, skip GitHub link
@@ -40,8 +72,7 @@ function brandMarkup(mobile = false) {
   return `<header class="brand-card glass ${mobile ? "brand-card--mobile" : ""}">
     <div class="brand-card__meta"><span>${escapeHTML(BRAND_NAME)}</span><span>[SCH_01]</span></div>
     <p class="brand-card__email">${escapeHTML(CONTACT.EMAIL)}</p>
-    <p>pick a type, choose a day, get a schedule.</p>
-    
+    ${socialsMarkup()}
   </header>`;
 }
 

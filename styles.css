@@ -1046,11 +1046,40 @@ legend {
   overflow-wrap: anywhere;
 }
 
-.brand-card > p:last-of-type {
-  margin-top: 4px;
-  font: var(--body-sm);
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin-top: 12px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  font: var(--label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--muted);
-  text-transform: lowercase;
+  text-decoration: none;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.social-link:hover {
+  color: var(--ink);
+}
+
+.social-link__icon {
+  width: 14px;
+  height: 14px;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+
+.social-link:hover .social-link__icon {
+  opacity: 1;
 }
 
 .live-clock {
@@ -2599,10 +2628,6 @@ legend {
   border-color: rgba(255, 255, 255, 0.45);
   box-shadow: none;
   padding: 24px 24px 22px;
-}
-
-.home-desktop .brand-card > p:last-of-type {
-  margin-top: 10px;
 }
 
 .home-desktop .live-clock,

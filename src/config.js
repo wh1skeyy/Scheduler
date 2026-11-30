@@ -14,6 +14,14 @@ export const CONTACT = {
   BASED: "Hanoi // GMT+7",
 };
 
+// Social links shown under the brand card on the home screen.
+// Discord is the numeric user ID; it is turned into a profile URL automatically.
+export const SOCIAL = {
+  GITHUB: "https://github.com/wh1skeyy",
+  INSTAGRAM: "https://www.instagram.com/_minh.wh1skey/",
+  DISCORD: "466297050364116995",
+};
+
 // Use a valid IANA timezone and the short label shown beside every time.
 export const TIMEZONE = "Asia/Ho_Chi_Minh";
 export const CLOCK_LABEL = "ICT";
