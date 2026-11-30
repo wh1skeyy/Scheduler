@@ -22,7 +22,7 @@ export function renderIntro(app) {
     ? `<span class="rule-value">NEEDS APPROVAL</span>`
     : `<span class="rule-value">INSTANT</span>`;
   const demoNote = API_MODE === "demo"
-    ? `<p class="demo-note">DEMO MODE // ${booking.type === "lesson" ? "Any six-character test code is accepted." : "Any test password is accepted."} Sample bookings stay in this tab.</p>`
+    ? `<p class="demo-note">DEMO MODE // ${booking.type === "lesson" ? "Any test code up to six characters is accepted." : "Any test password is accepted."} Sample bookings stay in this tab.</p>`
     : "";
 
   let access = "";
@@ -33,7 +33,7 @@ export function renderIntro(app) {
       const lesson = booking.type === "lesson";
       access = `<form id="access-form" class="access-form" novalidate>
         <label class="field"><span>${lesson ? "STUDENT CODE" : "INVITATION PASSWORD"}</span>
-          <input id="access-credential" name="${lesson ? "code" : "pw"}" type="${lesson ? "text" : "password"}" ${lesson ? 'inputmode="text" minlength="6" maxlength="6"' : 'maxlength="256"'} autocomplete="off" required aria-describedby="access-error">
+          <input id="access-credential" name="${lesson ? "code" : "pw"}" type="${lesson ? "text" : "password"}" ${lesson ? 'inputmode="text" maxlength="6"' : 'maxlength="256"'} autocomplete="off" required aria-describedby="access-error">
         </label>
         <p id="access-error" class="form-error" role="alert"></p>
         <button class="button button--primary" type="submit"><span>VERIFY ACCESS</span>${icon(lesson ? "arrow" : "lock")}</button>
@@ -65,9 +65,9 @@ export function renderIntro(app) {
     const error = form.querySelector("#access-error");
     const submit = form.querySelector('button[type="submit"]');
     const credential = input.value.trim();
-    if (!credential || (booking.type === "lesson" && credential.length !== 6)) {
+    if (!credential || (booking.type === "lesson" && credential.length > 6)) {
       error.textContent = booking.type === "lesson"
-        ? "Enter your six-character student code."
+        ? "Enter your student code (1-6 characters)."
         : "Enter your invitation password.";
       input.setAttribute("aria-invalid", "true");
       input.focus();

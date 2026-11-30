@@ -7,6 +7,7 @@ import {
   getDemoConfig,
   getDemoWeek,
 } from "../src/demo-data.js";
+import { validateCredential } from "../src/api.js";
 import { addDays, startOfWeek, todayKey } from "../src/time.js";
 import { TIMEZONE } from "../src/config.js";
 
@@ -40,10 +41,28 @@ test("demo week returns seven Monday-anchored days", async () => {
 
 test("demo access check validates credentials without storing secrets", async () => {
   assert.deepEqual(await demoCheck("lesson", "ABC123"), { ok: true, name: "Demo Student" });
-  assert.equal((await demoCheck("lesson", "ABC12")).err, "Enter your six-character student code.");
+  assert.deepEqual(await demoCheck("lesson", "A"), { ok: true, name: "Demo Student" });
+  assert.equal((await demoCheck("lesson", "")).err, "Enter your student code (1-6 characters).");
+  assert.equal((await demoCheck("lesson", "ABC1234")).err, "Enter your student code (1-6 characters).");
   assert.deepEqual(await demoCheck("priority", "anything"), { ok: true });
   assert.equal((await demoCheck("priority", "")).err, "Enter your invitation password.");
   assert.equal((await demoCheck("work", "x")).err, "This booking type does not need verification.");
+});
+
+test("validateCredential enforces the 1-6 character lesson code cap", () => {
+  for (const code of ["", "ABC1234", "1234567", "abcdefgh"]) {
+    assert.throws(
+      () => validateCredential("lesson", code),
+      /student code \(1-6 characters\)/,
+      `expected ${JSON.stringify(code)} to be rejected`,
+    );
+  }
+  for (const code of ["A", "ABC12", "ABC123"]) {
+    assert.equal(validateCredential("lesson", code), code);
+  }
+  // Non-lesson types keep their credentials untouched (no 6-char rule).
+  assert.equal(validateCredential("priority", "x"), "x");
+  assert.equal(validateCredential("work", ""), "");
 });
 
 test("demo booking rejects invalid rules and honours overlaps", async () => {

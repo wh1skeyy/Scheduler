@@ -3,7 +3,7 @@
 
 // Leave empty to run entirely with generic, in-browser demo data.
 // For live bookings, paste the deployed Google Apps Script web-app URL.
-export const API_URL = "https://script.google.com/macros/s/AKfycbxBgA_686f573rn9xfqwcLfAgKdAhBldaTitPtpv6s7Q2lnFYqW_h_lEj3w_SAQ42c/exec";
+export const API_URL = "https://script.google.com/macros/s/AKfycbwgAV3c8ssowo3Y0mxwvNg2zHrYMkv0dth_vHvaRONF5tatD330GFAkIMs0WHstObgV/exec";
 
 export const BRAND_NAME = "Minh Tran Le";
 

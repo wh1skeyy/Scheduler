@@ -127,7 +127,19 @@ export async function getWeek(from, { force = false } = {}) {
   return cloneWeek(week);
 }
 
+// Pure validation helper so the credential rules can be tested without
+// contacting the live backend (failed live checks count toward its rate limit).
+export function validateCredential(type, credential) {
+  if (type !== "lesson") return credential;
+  const value = String(credential ?? "").trim();
+  if (!value || value.length > 6) {
+    throw new ApiError("Enter your student code (1-6 characters).");
+  }
+  return value;
+}
+
 export async function checkAccess(type, credential) {
+  credential = validateCredential(type, credential);
   if (API_MODE === "demo") {
     const result = await demoCheck(type, credential);
     if (result.err) throw new ApiError(result.err, { payload: result });

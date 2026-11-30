@@ -108,7 +108,7 @@ export async function demoCheck(type, credential) {
   await wait(350);
   const value = String(credential || "").trim();
   if (type === "lesson") {
-    if (value.length !== 6) return { err: "Enter your six-character student code." };
+    if (!value || value.length > 6) return { err: "Enter your student code (1-6 characters)." };
     return { ok: true, name: "Demo Student" };
   }
   if (type === "priority") {
